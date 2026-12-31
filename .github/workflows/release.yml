@@ -25,6 +25,7 @@ permissions:
 jobs:
   # ── 构建 & 发布 Docker 镜像 ──
   docker:
+    if: github.server_url == 'https://github.com'
     name: Build & Push Docker Image
     runs-on: ubuntu-latest
     steps:
@@ -89,6 +90,7 @@ jobs:
 
   # ── 发布 GitHub Release ──
   release:
+    if: github.server_url == 'https://github.com'
     name: Create GitHub Release
     runs-on: ubuntu-latest
     needs: docker

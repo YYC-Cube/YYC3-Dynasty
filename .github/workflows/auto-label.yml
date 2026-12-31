@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   label:
+    if: github.server_url == 'https://github.com'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/labeler@v6
@@ -18,6 +19,7 @@ jobs:
           sync-labels: false
 
   size-label:
+    if: github.server_url == 'https://github.com'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
