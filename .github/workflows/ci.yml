@@ -67,8 +67,16 @@ jobs:
         run: pnpm test:coverage
 
       - name: 📊 Upload coverage report
-        if: matrix.node-version == 22
+        if: (matrix.node-version == 22) && github.server_url == 'https://github.com'
         uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ github.sha }}
+          path: coverage/
+          retention-days: 14
+      # 产物按平台分流：官方 @v4 把非 github.com 的服务端判为 GHES 并直接报错；不能用 @v3（GitHub 在任务启动前就拒绝引用 @v3 的工作流）
+      - name: 📊 Upload coverage report (Gitea)
+        if: (matrix.node-version == 22) && github.server_url != 'https://github.com'
+        uses: ChristopherHX/gitea-upload-artifact@81f940d004763f986ba3582c007fd842dd5cb0d7
         with:
           name: coverage-${{ github.sha }}
           path: coverage/
@@ -81,8 +89,16 @@ jobs:
         run: pnpm build
 
       - name: 📤 Upload build artifacts
-        if: matrix.node-version == 22
+        if: (matrix.node-version == 22) && github.server_url == 'https://github.com'
         uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ github.sha }}
+          path: dist/
+          retention-days: 7
+      # 产物按平台分流：官方 @v4 把非 github.com 的服务端判为 GHES 并直接报错；不能用 @v3（GitHub 在任务启动前就拒绝引用 @v3 的工作流）
+      - name: 📤 Upload build artifacts (Gitea)
+        if: (matrix.node-version == 22) && github.server_url != 'https://github.com'
+        uses: ChristopherHX/gitea-upload-artifact@81f940d004763f986ba3582c007fd842dd5cb0d7
         with:
           name: dist-${{ github.sha }}
           path: dist/
